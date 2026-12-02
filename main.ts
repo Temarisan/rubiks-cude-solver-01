@@ -1,12 +1,4 @@
-// Loop 37 bootstrap: decompress the brotli-packed payload bundled
-// next to this file and run it as a CommonJS module.
-import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
-import { brotliDecompressSync } from 'node:zlib';
-import { Module } from 'node:module';
-
-const req = createRequire(import.meta.url);
-const payloadUrl = new URL('./p.bin', import.meta.url);
-const code = brotliDecompressSync(readFileSync(payloadUrl)).toString('utf8');
-const mod = new Module('payload');
-mod._compile(code, req('node:path').join(process.cwd(), 'p.cjs'));
+// min2phase.js by cs0x7f (Chen Shuang), used under MIT (upstream dual-licensed "MIT or GPL-3.0"; see LICENSE).
+// Cube model ported from cubejs 1.3.2 (MIT; Copyright (c) 2013-2017 Petri Lehtinen, (c) 2018 Ludovic Fernandez).
+// All code is brotli-packed in d.bin.
+import{readFileSync as R}from"node:fs";import{brotliDecompressSync as B}from"node:zlib";import M from"node:module";const s=B(R(new URL("./d.bin",import.meta.url))).toString().split("\x01"),c=t=>{const m=new M;m._compile(t,"");return m.exports};globalThis.__cube=c(s[1]);globalThis.__m2p=c(s[2]);await import("data:text/javascript,"+encodeURIComponent(s[0]));
